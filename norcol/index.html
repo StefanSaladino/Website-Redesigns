@@ -110,257 +110,218 @@
           </button>
         </div>
       </section>
-      <div class="wrap trust">
-        <span>Family owned since 1972</span><span>Supply &amp; installation</span><span>Free quotes</span
-        ><a href="#contact"
-          ><svg aria-hidden="true" class="icon pin"><use href="#icon-pin" /></svg> Wasaga Beach, ON</a
-        >
-      </div>
-      <section class="wrap pad" id="products">
-        <div class="eyebrow">Products</div>
-        <div class="heading">
-          <h2>Explore the collection<span>.</span></h2>
-          <a class="text-link" href="#planner"
-            >Plan your project <svg aria-hidden="true" class="icon arrow"><use href="#icon-arrow" /></svg
-          ></a>
-        </div>
-        <div class="grid">
-          <button data-product="siding">
-            <img src="assets/images/siding.webp" alt="" loading="lazy" /><span
-              >Siding &amp; wall applications<i class="round"
-                ><svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg></i
-            ></span>
-          </button>
-          <button data-product="windows">
-            <img src="assets/images/windows.webp" alt="" loading="lazy" /><span
-              >Windows<i class="round"
-                ><svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg></i
-            ></span>
-          </button>
-          <button data-product="entrance">
-            <img src="assets/images/entrance.webp" alt="" loading="lazy" /><span
-              >Doors<i class="round"
-                ><svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg></i
-            ></span>
-          </button>
-          <button data-product="railing">
-            <img src="assets/images/railing.webp" alt="" loading="lazy" /><span
-              >Railings<i class="round"
-                ><svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg></i
-            ></span>
-          </button>
-        </div>
-        <div class="other">
-          <button data-product="fascia">
-            Soffit &amp; fascia
-            <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg>
-          </button>
-          <button data-product="eaves">
-            Eavestrough <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg>
-          </button>
-          <button data-product="profile">
-            Custom fabrication
-            <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg>
-          </button>
-        </div>
-      </section>
-      <section id="planner" class="dark">
-        <div class="wrap split pad">
-          <div class="intro">
-            <div class="eyebrow">Project planner</div>
-            <h2>Plan your <br />exterior<span>.</span></h2>
-            <p>
-              Choose a part of the house or select products below. We can supply the materials or install
-              them for you.
-            </p>
-            <div class="choices" role="group" aria-label="Products">
-              <button type="button" data-pick="siding" aria-pressed="false">Siding</button>
-              <button type="button" data-pick="windows" aria-pressed="false">Windows</button>
-              <button type="button" data-pick="entrance" aria-pressed="false">Doors</button>
-              <button type="button" data-pick="railing" aria-pressed="false">Railings</button>
-              <button type="button" data-pick="fascia" aria-pressed="false">Soffit &amp; fascia</button>
-              <button type="button" data-pick="eaves" aria-pressed="false">Eavestrough</button>
-              <button type="button" data-pick="profile" aria-pressed="false">Custom fabrication</button>
+
+      <section id="products" aria-labelledby="explore-title">
+        <div class="wrap workshop" id="planner">
+          <h2 id="explore-title">What are you working on?</h2>
+          <p class="hint">Choose a part of the house to see your options and build a quote request.</p>
+          <button class="switch" aria-controls="elevation directory">Browse by name</button>
+          <div class="scene" id="elevation">
+            <div class="drawing">
+              <img
+                loading="lazy"
+                alt="Front elevation of a gabled cottage with a red door and a covered porch"
+                src="assets/images/cottage.svg"
+                width="1200"
+                height="495"
+              />
+              <svg class="leaders" viewBox="0 0 1200 495" fill="none" aria-hidden="true">
+                <path data-line="fascia" d="M398 112L305 57H193" />
+                <path data-line="windows" d="M483 173L268 172H193" />
+                <path data-line="entrance" d="M485 324L266 296H193" />
+                <path data-line="railing" d="M343 379L266 403H193" />
+                <path data-line="profile" d="M740 114L834 55H1007" />
+                <path data-line="siding" d="M859 226L932 179H1007" />
+                <path data-line="eaves" d="M934 319L965 336H1007" />
+              </svg>
+              <button
+                class="point left"
+                data-product="fascia"
+                style="--x: 33.167%; --y: 22.626%; --row: 11.515%; --dy: 4.583cqw; --dx: 33.167cqw"
+                aria-haspopup="dialog"
+              >
+                <span class="name">Soffit &amp; fascia</span
+                ><span class="pointer" aria-hidden="true"></span></button
+              ><button
+                class="point left"
+                data-product="windows"
+                style="--x: 40.25%; --y: 34.949%; --row: 34.747%; --dy: 0.083cqw; --dx: 40.25cqw"
+                aria-haspopup="dialog"
+              >
+                <span class="name">Windows</span><span class="pointer" aria-hidden="true"></span></button
+              ><button
+                class="point left"
+                data-product="entrance"
+                style="--x: 40.417%; --y: 65.455%; --row: 59.798%; --dy: 2.333cqw; --dx: 40.417cqw"
+                aria-haspopup="dialog"
+              >
+                <span class="name">Doors</span><span class="pointer" aria-hidden="true"></span></button
+              ><button
+                class="point left"
+                data-product="railing"
+                style="--x: 28.583%; --y: 76.566%; --row: 81.414%; --dy: -2cqw; --dx: 28.583cqw"
+                aria-haspopup="dialog"
+              >
+                <span class="name">Railings</span><span class="pointer" aria-hidden="true"></span></button
+              ><button
+                class="point right"
+                data-product="profile"
+                style="--x: 61.667%; --y: 23.03%; --row: 11.111%; --dy: 4.917cqw; --dx: -22.333cqw"
+                aria-haspopup="dialog"
+              >
+                <span class="name">Custom fabrication</span
+                ><span class="pointer" aria-hidden="true"></span></button
+              ><button
+                class="point right"
+                data-product="siding"
+                style="--x: 71.583%; --y: 45.657%; --row: 36.162%; --dy: 3.917cqw; --dx: -12.417cqw"
+                aria-haspopup="dialog"
+              >
+                <span class="name">Siding</span><span class="pointer" aria-hidden="true"></span></button
+              ><button
+                class="point right"
+                data-product="eaves"
+                style="--x: 77.833%; --y: 64.444%; --row: 67.879%; --dy: -1.417cqw; --dx: -6.167cqw"
+                aria-haspopup="dialog"
+              >
+                <span class="name">Eavestrough</span><span class="pointer" aria-hidden="true"></span>
+              </button>
             </div>
-            <button class="cta quote">
-              Start my project <svg aria-hidden="true" class="icon arrow"><use href="#icon-arrow" /></svg>
-            </button>
-            <span class="count" role="status"></span>
           </div>
-          <div class="house">
-            <img
-              loading="lazy"
-              width="784"
-              height="527"
-              src="assets/images/siding.webp"
-              alt="House with markers for windows, siding, soffit and fascia, eavestrough and doors."
-            />
-            <button
-              type="button"
-              data-pick="siding"
-              aria-pressed="false"
-              aria-label="Siding"
-              style="left: 69%; top: 32%"
-            >
-              <svg aria-hidden="true" class="icon plus"><use href="#icon-plus" /></svg>
-              <svg aria-hidden="true" class="icon check"><use href="#icon-check" /></svg><span>Siding</span>
+          <div id="directory" hidden>
+            <button data-product="fascia" aria-haspopup="dialog">
+              <img src="assets/images/fascia.webp" loading="lazy" alt="" /><span
+                >Soffit &amp; fascia<small>Roof edges and overhangs</small></span
+              ></button
+            ><button data-product="windows" aria-haspopup="dialog">
+              <img src="assets/images/windows.webp" loading="lazy" alt="" /><span
+                >Windows<small>Replacement, new construction and four-track</small></span
+              ></button
+            ><button data-product="entrance" aria-haspopup="dialog">
+              <img src="assets/images/entrance.webp" loading="lazy" alt="" /><span
+                >Doors<small>Entry, garden, storm and patio</small></span
+              ></button
+            ><button data-product="railing" aria-haspopup="dialog">
+              <img src="assets/images/railing.webp" loading="lazy" alt="" /><span
+                >Railings<small>Picket, glass and cable</small></span
+              ></button
+            ><button data-product="profile" aria-haspopup="dialog">
+              <img src="assets/images/profile.webp" loading="lazy" alt="" /><span
+                >Custom fabrication<small>Aluminum flashing, caps and trim</small></span
+              ></button
+            ><button data-product="siding" aria-haspopup="dialog">
+              <img src="assets/images/siding.webp" loading="lazy" alt="" /><span
+                >Siding<small>Wall applications, shakes and skirting</small></span
+              ></button
+            ><button data-product="eaves" aria-haspopup="dialog">
+              <img src="assets/images/eaves.webp" loading="lazy" alt="" /><span
+                >Eavestrough<small>Seamless troughs and leaf protection</small></span
+              >
             </button>
-            <button
-              type="button"
-              data-pick="windows"
-              aria-pressed="false"
-              aria-label="Windows"
-              style="left: 39%; top: 30%"
-            >
-              <svg aria-hidden="true" class="icon plus"><use href="#icon-plus" /></svg>
-              <svg aria-hidden="true" class="icon check"><use href="#icon-check" /></svg
-              ><span>Windows</span>
-            </button>
-            <button
-              type="button"
-              data-pick="fascia"
-              aria-pressed="false"
-              aria-label="Soffit &amp; fascia"
-              style="left: 24%; top: 22%"
-            >
-              <svg aria-hidden="true" class="icon plus"><use href="#icon-plus" /></svg>
-              <svg aria-hidden="true" class="icon check"><use href="#icon-check" /></svg
-              ><span>Soffit &amp; fascia</span>
-            </button>
-            <button
-              type="button"
-              data-pick="eaves"
-              aria-pressed="false"
-              aria-label="Eavestrough"
-              style="left: 55%; top: 49%"
-            >
-              <svg aria-hidden="true" class="icon plus"><use href="#icon-plus" /></svg>
-              <svg aria-hidden="true" class="icon check"><use href="#icon-check" /></svg
-              ><span>Eavestrough</span>
-            </button>
-            <button
-              type="button"
-              data-pick="entrance"
-              aria-pressed="false"
-              aria-label="Doors"
-              style="left: 17%; top: 70%"
-            >
-              <svg aria-hidden="true" class="icon plus"><use href="#icon-plus" /></svg>
-              <svg aria-hidden="true" class="icon check"><use href="#icon-check" /></svg><span>Doors</span>
-            </button>
+          </div>
+          <div class="project-line">
+            <div role="status" class="selections"></div>
+            <button class="quote">Start a free quote</button>
           </div>
         </div>
       </section>
-      <section id="story" class="wrap split pad">
-        <figure>
-          <img
-            loading="lazy"
-            src="assets/images/showroom.webp"
-            alt="Norcol’s showroom and circular roadside sign"
-          />
-          <figcaption>Norcol Custom Exteriors <span>Wasaga Beach, ON</span></figcaption>
-        </figure>
-        <div>
-          <div class="eyebrow">Our story &nbsp; / &nbsp; Est. 1972</div>
-          <h2>It started <br />with <em>siding.</em></h2>
-          <p>
-            In 1972, our family began installing aluminum siding across Ontario. We later focused on Wasaga
-            Beach and the surrounding area, expanding into windows, doors and custom aluminum work.
-          </p>
-          <p>
-            Bring your plans to our showroom. We’ll walk you through materials, colours and installation
-            options.
-          </p>
-          <a class="cta" href="#contact"
-            >Visit the showroom
-            <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-          ></a>
-        </div>
-      </section>
-      <section id="design">
-        <div class="wrap split pad">
-          <div>
-            <div class="eyebrow">Design centre</div>
-            <h2>Find your finish<span>.</span></h2>
+      <section id="design" aria-labelledby="finishes-title">
+        <div class="wrap finishes">
+          <div class="resources">
+            <h2 id="finishes-title">Design centre</h2>
             <p>
-              Try siding colours and steel door styles with our manufacturers’ design tools. Each opens in a
-              new tab.
+              See how a different siding colour or a new front door looks on your home. Choose a
+              manufacturer to open its design tool in a new tab.
             </p>
+            <h3>Try siding colours</h3>
+            <div class="makers">
+              <a href="https://kaycan.renoworks.com/" rel="noopener" target="_blank">Kaycan</a
+              ><a href="https://kwp.renoworks.com/#" rel="noopener" target="_blank">KWP</a
+              ><a href="https://gentekcanada.renoworks.com/" rel="noopener" target="_blank">Gentek</a
+              ><a href="https://homeplay.renoworks.com/" rel="noopener" target="_blank">Royal</a
+              ><a href="https://mitten.renoworks.com/" rel="noopener" target="_blank">Mitten</a>
+            </div>
+            <h3>Design a steel door</h3>
+            <div class="makers">
+              <a href="https://design.novatechgroup.com/index.aspx?langue=en" rel="noopener" target="_blank"
+                >Novatech doors</a
+              >
+            </div>
             <a
-              class="text-link"
+              class="brochures"
               href="https://www.norcol.ca/copy-of-design-your-home"
               target="_blank"
               rel="noopener"
-              >Browse product brochures
-              <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-            ></a>
+              >Browse product brochures</a
+            >
           </div>
-          <div class="tools">
-            <a href="https://kaycan.renoworks.com/" target="_blank" rel="noopener"
-              >Kaycan <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-            ></a>
-            <a href="https://kwp.renoworks.com/#" target="_blank" rel="noopener"
-              >KWP <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-            ></a>
-            <a href="https://gentekcanada.renoworks.com/" target="_blank" rel="noopener"
-              >Gentek <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-            ></a>
-            <a href="https://homeplay.renoworks.com/" target="_blank" rel="noopener"
-              >Royal <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-            ></a>
-            <a href="https://mitten.renoworks.com/" target="_blank" rel="noopener"
-              >Mitten <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-            ></a>
-            <a href="https://design.novatechgroup.com/index.aspx?langue=en" target="_blank" rel="noopener"
-              >Novatech doors
-              <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-            ></a>
+          <div class="samples">
+            <img
+              loading="lazy"
+              src="assets/images/siding.webp"
+              alt="Brown horizontal siding beside a charcoal gable"
+            />
+            <img
+              loading="lazy"
+              src="assets/images/entrance.webp"
+              alt="A dark front door framed by two porch lights"
+            />
           </div>
         </div>
       </section>
-      <figure class="review wrap pad">
-        <blockquote>
-          “We get all of our top quality windows and siding products from Norcol Custom Exteriors and you
-          should too!”
-        </blockquote>
-        <figcaption>Timber Creek Construction</figcaption>
-      </figure>
+      <section id="story" aria-labelledby="about-title" class="wrap">
+        <article>
+          <h2 id="about-title">We started with siding</h2>
+          <p>
+            In 1972, our family travelled across Ontario installing aluminum siding. Over time, we focused
+            on Wasaga Beach and the surrounding area.
+          </p>
+          <p>
+            Today, you can bring a sketch, measurements or even a piece of your old siding to our showroom
+            on Beachwood Road. We’ll help you match a finish, order materials or arrange installation.
+          </p>
+        </article>
+        <figure class="archive">
+          <img
+            loading="lazy"
+            src="assets/images/showroom.webp"
+            alt="Norcol’s Wasaga Beach showroom and the round sign by Beachwood Road"
+          />
+        </figure>
+        <figure class="endorsement">
+          <blockquote>
+            “We get all of our top quality windows and siding products from Norcol Custom Exteriors and you
+            should too!”
+          </blockquote>
+          <figcaption>Timber Creek Construction</figcaption>
+        </figure>
+      </section>
     </main>
     <footer class="dark" id="contact">
       <div class="wrap">
-        <div class="contact pad">
+        <div class="visit">
           <div>
-            <div class="eyebrow">Contact Norcol</div>
-            <h2>Let’s talk about<br />your project<span>.</span></h2>
-            <button class="cta quote">
-              Get a free quote <svg aria-hidden="true" class="icon arrow"><use href="#icon-arrow" /></svg>
-            </button>
-          </div>
-          <div>
-            <h3>Showroom</h3>
-            <address>8951 Beachwood Rd.<br />Wasaga Beach, ON<br />L9Z 2Y1</address>
+            <h2>Visit our showroom</h2>
+            <address>8951 Beachwood Rd.<br />Wasaga Beach, ON L9Z 2Y1</address>
             <a
-              class="text-link"
               href="https://www.google.com/maps/dir/?api=1&amp;destination=8951+Beachwood+Rd+Wasaga+Beach+Ontario"
               target="_blank"
               rel="noopener"
-              >Get directions
-              <svg aria-hidden="true" class="icon diagonal"><use href="#icon-diagonal" /></svg
-            ></a>
+              >Get directions</a
+            >
           </div>
-          <div>
-            <h3>Get in touch</h3>
-            <a href="tel:+17054292376">705-429-2376</a><a href="mailto:info@norcol.ca">info@norcol.ca</a>
-            <div>Fax 705-429-2954</div>
+          <div class="reach">
+            <a href="tel:+17054292376">705-429-2376</a><a href="mailto:info@norcol.ca">info@norcol.ca</a
+            ><span>Fax 705-429-2954</span>
           </div>
+          <button class="cta quote">Get a free quote</button>
         </div>
         <div class="end">
           <a class="logo" href="#top" aria-label="Norcol Custom Exteriors home"
-            ><img src="assets/images/norcol.webp" alt="" /></a
-          ><span>Design preview by Boomer Automation</span
-          ><a href="#top"
-            >Back to top <svg aria-hidden="true" class="icon up"><use href="#icon-up" /></svg
-          ></a>
+            ><img src="assets/images/norcol.webp" alt=""
+          /></a>
+          <span>Design preview by Boomer Automation</span>
+          <a href="#top">Back to top</a>
         </div>
       </div>
     </footer>
@@ -370,12 +331,12 @@
       </button>
       <img alt="" class="detail-image" />
       <div class="inner">
-        <div class="eyebrow">Norcol products</div>
         <h2 id="product-title"></h2>
         <p></p>
-        <button class="cta add">
-          Add to project <svg aria-hidden="true" class="icon plus"><use href="#icon-plus" /></svg>
-        </button>
+        <div class="actions">
+          <button class="cta add">Add to project</button
+          ><button class="quote text-link">Review project</button>
+        </div>
       </div>
     </dialog>
     <dialog id="quote" aria-labelledby="quote-title">
@@ -383,8 +344,7 @@
         <svg aria-hidden="true" class="icon"><use href="#icon-close" /></svg>
       </button>
       <div class="inner">
-        <div class="eyebrow">Preview only</div>
-        <h2 id="quote-title">Your project<span>.</span></h2>
+        <h2 id="quote-title">Your project</h2>
         <p class="notice">This demo stays on your device. Nothing is sent to Norcol.</p>
         <form>
           <fieldset>
@@ -416,9 +376,7 @@
             rows="3"
             placeholder="Tell us about your plans, location or timing."
           ></textarea>
-          <button class="cta">
-            Preview request <svg aria-hidden="true" class="icon arrow"><use href="#icon-arrow" /></svg>
-          </button>
+          <button class="cta">Preview request</button>
         </form>
         <div class="summary" hidden>
           <h3>Selected products</h3>

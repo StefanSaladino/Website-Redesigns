@@ -101,9 +101,31 @@ $(".hero").addEventListener("touchend", (event) => {
   start = null;
 });
 
-// One in-memory selection drives the image markers, list and quote preview.
+// Both catalogue views open the same product details and share one project.
+const switchView = $(".switch");
+const scene = $("#elevation");
+const directory = $("#directory");
+const houseHint = $(".hint").textContent;
+switchView.onclick = () => {
+  scene.hidden = !scene.hidden;
+  directory.hidden = !scene.hidden;
+  switchView.textContent = scene.hidden ? "Browse on the house" : "Browse by name";
+  $(".hint").textContent = scene.hidden
+    ? "Choose a product to see your options and start a free quote."
+    : houseHint;
+};
+const markers = $$(".point");
+for (const marker of markers) {
+  const line = $(`[data-line="${marker.dataset.product}"]`);
+  for (const event of ["mouseenter", "focus"])
+    marker.addEventListener(event, () => line.classList.add("active"));
+  for (const event of ["mouseleave", "blur"])
+    marker.addEventListener(event, () => line.classList.remove("active"));
+}
+
 const selected = new Set();
 const detail = $("#detail");
+let detailSource;
 const quote = $("#quote");
 const form = $("form", quote);
 const summary = $(".summary", quote);
@@ -112,11 +134,23 @@ function syncSelection() {
   for (const button of options) {
     button.setAttribute("aria-pressed", String(selected.has(button.dataset.pick)));
   }
-  $(".count").textContent = selected.size
-    ? selected.size + (selected.size === 1 ? " product selected" : " products selected")
-    : "";
+  $$("#products [data-product]").forEach((button) => {
+    const id = button.dataset.product;
+    button.classList.toggle("picked", selected.has(id));
+    const label = button.classList.contains("point")
+      ? products[id][0]
+      : button.querySelector("span").firstChild.textContent +
+        ", " +
+        button.querySelector("small").textContent;
+    button.setAttribute("aria-label", label + (selected.has(id) ? ", added to project" : ""));
+  });
+  $(".selections").textContent = selected.size
+    ? "Your project includes " + [...selected].map((id) => products[id][0]).join(", ")
+    : "We can supply the materials or install them for you.";
+  $(".project-line .quote").textContent = selected.size ? "Review my project" : "Start a free quote";
   $(".error").hidden = true;
 }
+syncSelection();
 options.forEach((button) => {
   button.onclick = () => {
     const id = button.dataset.pick;
@@ -133,12 +167,14 @@ function openDialog(dialog) {
 $$("[data-product]").forEach((button) => {
   button.addEventListener("click", () => {
     const id = button.dataset.product;
+    detailSource = button;
     const [title, description] = products[id];
     $("#product-title").textContent = title;
     $("p", detail).textContent = description;
-    $("img", detail).src = "assets/images/" + id + ".webp";
+    $("img", detail).src = $(`[data-product="${id}"] img`, directory).src;
     $("img", detail).classList.toggle("diagram", id === "profile");
-    $(".add").firstChild.textContent = selected.has(id) ? "Review project " : "Add to project ";
+    $(".add").textContent = selected.has(id) ? "Remove from project" : "Add to project";
+    $(".quote", detail).hidden = !selected.size;
     detail.dataset.product = id;
     openDialog(detail);
   });
@@ -154,11 +190,21 @@ function editProject() {
   }
 }
 $(".add").onclick = () => {
-  selected.add(detail.dataset.product);
+  const id = detail.dataset.product;
+  const adding = !selected.has(id);
+  if (adding) selected.add(id);
+  else selected.delete(id);
+  syncSelection();
   detail.close();
-  editProject();
+  if (adding && detailSource === featured) editProject();
 };
-$$(".quote").forEach((button) => (button.onclick = editProject));
+$$(".quote").forEach(
+  (button) =>
+    (button.onclick = () => {
+      if (detail.open) detail.close();
+      editProject();
+    }),
+);
 $$("dialog").forEach((dialog) => {
   $(".close", dialog).onclick = () => dialog.close();
   dialog.addEventListener("click", (event) => {
