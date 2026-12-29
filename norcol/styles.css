@@ -40,10 +40,15 @@
   --rule: #191b1d38;
   --gutter: 5vw;
   scroll-behavior: smooth;
-  scroll-padding-top: 84px;
+  --safe-top: env(safe-area-inset-top, 0px);
+  --nav-height: 80px;
+  background: var(--ink);
+  overscroll-behavior-y: none;
+  scroll-padding-top: calc(var(--nav-height) + var(--safe-top));
 }
 body {
   margin: 0;
+  padding: 0;
   background: var(--paper);
   color: var(--ink);
   font:
@@ -247,15 +252,32 @@ dialog .round:hover {
   background: white;
   color: var(--ink);
 }
-header {
-  position: fixed;
-  inset: 0 0 auto;
+/* Keep the photograph at the top edge. Only the controls need to clear the notch. */
+.masthead {
+  position: sticky;
+  top: 0;
+  height: 0;
   z-index: 5;
-  color: white;
+}
+header {
+  position: relative;
+  padding-top: var(--safe-top);
+  color: var(--nav-text, white);
+  background-color: var(--nav-bg, transparent);
+  box-shadow: var(--nav-shadow, none);
   transition:
-    color 0.25s,
-    background 0.25s,
-    box-shadow 0.25s;
+    color 0.14s,
+    background-color 0.14s,
+    box-shadow 0.14s;
+}
+header .bar {
+  width: min(
+    100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)),
+    1500px
+  );
+}
+header .logo img {
+  filter: var(--nav-filter, url(#chalk));
 }
 .bar {
   height: clamp(95px, 8vw, 122px);
@@ -301,8 +323,8 @@ nav a:hover,
   width: 17px;
 }
 header .cta {
-  background: var(--paper);
-  color: var(--ink);
+  background: var(--nav-button, var(--paper));
+  color: var(--nav-button-text, var(--ink));
   height: 48px;
   gap: 18px;
   padding-inline: 21px;
@@ -314,22 +336,18 @@ header .cta:hover {
 }
 header.solid,
 header.open {
-  background: var(--paper);
-  color: var(--ink);
-  box-shadow: 0 1px 0 #0002;
+  --nav-bg: var(--paper);
+  --nav-text: var(--ink);
+  --nav-shadow: 0 1px 0 #0002;
+  --nav-filter: url(#ink);
+  --nav-button: var(--red);
+  --nav-button-text: white;
 }
 .solid .bar {
-  height: 80px;
+  height: var(--nav-height);
 }
 .solid .logo {
   width: 76px;
-}
-:is(.solid, .open) .logo img {
-  filter: url(#ink);
-}
-:is(.solid, .open) .cta {
-  background: var(--red);
-  color: white;
 }
 :is(.solid, .open) .cta:hover {
   background: #8f211f;
@@ -346,7 +364,7 @@ header.open {
   min-height: max(730px, 100svh);
   display: flex;
   flex-direction: column;
-  padding-top: clamp(106px, 9vw, 152px);
+  padding-top: calc(clamp(106px, 9vw, 152px) + var(--safe-top));
 }
 .slides,
 .slides:after,
@@ -560,12 +578,9 @@ dialog .choices [aria-pressed="true"] {
   }
 }
 @media (max-width: 880px) {
-  :root {
-    scroll-padding-top: 76px;
-  }
   .bar,
   .solid .bar {
-    height: 80px;
+    height: var(--nav-height);
   }
   .logo,
   .solid .logo {
@@ -587,7 +602,7 @@ dialog .choices [aria-pressed="true"] {
     display: none;
     position: absolute;
     inset: 100% 0 auto 0;
-    max-height: calc(100dvh - 80px);
+    max-height: calc(100dvh - var(--nav-height) - var(--safe-top));
     overflow: auto;
     margin: 0;
     background: var(--paper);
@@ -615,7 +630,7 @@ dialog .choices [aria-pressed="true"] {
     padding-block: 62px;
   }
   .hero {
-    padding-top: 85px;
+    padding-top: calc(85px + var(--safe-top));
     min-height: max(700px, 100svh);
   }
   .slides:after {
@@ -674,7 +689,7 @@ dialog .choices [aria-pressed="true"] {
   .controls {
     gap: 10px;
     margin-top: clamp(8px, 4vh, 50px);
-    padding-bottom: 25px;
+    padding-bottom: max(25px, env(safe-area-inset-bottom, 0px));
   }
   .controls .featured {
     font-size: 14px;
@@ -1312,5 +1327,25 @@ dialog .cta {
   *:after {
     animation: none !important;
     transition: none !important;
+  }
+}
+
+/* Some file viewers allow CSS, but block scripts. Switch colours in one step
+   on the nearest scroll container, with no motion. */
+@supports (animation-timeline: scroll()) {
+  header:not(.ready):not(.open) {
+    animation: pin-nav auto steps(1, end) both !important;
+    animation-timeline: scroll() !important;
+    animation-range: 0px 1px !important;
+  }
+  @keyframes pin-nav {
+    to {
+      --nav-bg: var(--paper);
+      --nav-text: var(--ink);
+      --nav-shadow: 0 1px 0 #0002;
+      --nav-filter: url(#ink);
+      --nav-button: var(--red);
+      --nav-button-text: white;
+    }
   }
 }

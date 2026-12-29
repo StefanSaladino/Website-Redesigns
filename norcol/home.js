@@ -11,9 +11,17 @@ function menu(open) {
   $("use", toggle).setAttribute("href", open ? "#icon-close" : "#icon-menu");
 }
 
+// The preview may scroll inside a container. Measure the page against the
+// pinned header so a device inset or a restored scroll position is harmless.
+const main = $("main");
 function updateHeader() {
-  header.classList.toggle("solid", window.scrollY > 48);
+  header.classList.toggle("solid", main.getBoundingClientRect().top < header.getBoundingClientRect().top);
 }
+window.addEventListener("scroll", updateHeader, { passive: true, capture: true });
+window.addEventListener("pageshow", updateHeader);
+window.addEventListener("resize", updateHeader);
+updateHeader();
+header.classList.add("ready");
 
 toggle.addEventListener("click", () => {
   const open = !header.classList.contains("open");
@@ -33,8 +41,6 @@ document.addEventListener("keydown", (event) => {
   }
 });
 matchMedia("(max-width: 880px)").addEventListener("change", () => menu(false));
-window.addEventListener("scroll", updateHeader, { passive: true });
-updateHeader();
 
 const products = {
   windows: [
