@@ -265,19 +265,13 @@ header {
   color: white;
   background-color: transparent;
   box-shadow: none;
-  transition:
-    color 0.14s,
-    background-color 0.14s,
-    box-shadow 0.14s;
+  transition: box-shadow 0.14s;
 }
 header .bar {
   width: min(
     100% - 2 * max(var(--gutter), env(safe-area-inset-left, 0px), env(safe-area-inset-right, 0px)),
     1500px
   );
-}
-header .logo img {
-  filter: url(#chalk);
 }
 .bar {
   height: clamp(95px, 8vw, 122px);
@@ -294,12 +288,30 @@ header .logo img {
   flex: none;
   transition: width 0.3s;
 }
-.logo img {
+.logo img,
+header .logo::after {
   position: absolute;
   top: -21%;
   left: -14%;
   width: 128%;
+}
+/* Keep the native dark artwork on paper. Only the photo gets a white overlay. */
+header .logo img {
+  mix-blend-mode: multiply;
+  opacity: calc(1 - var(--reverse-logo, 0));
+}
+header .logo::after {
+  content: "";
+  aspect-ratio: 1;
+  background: url("assets/images/norcol.webp") center / contain no-repeat;
+  opacity: var(--reverse-logo, 0);
+}
+header .logo::after,
+.end .logo img {
   filter: url(#chalk);
+}
+body[data-page="index"] header:not(.solid, .open) {
+  --reverse-logo: 1;
 }
 nav {
   margin-right: auto;
@@ -341,10 +353,6 @@ body:not([data-page="index"]) header {
   background-color: var(--paper);
   color: var(--ink);
   box-shadow: 0 1px 0 #0002;
-}
-:is(.solid, .open) .logo img,
-body:not([data-page="index"]) header .logo img {
-  filter: url(#ink);
 }
 header:is(.solid, .open) .cta,
 body:not([data-page="index"]) header .cta {
@@ -2486,6 +2494,19 @@ body:not([data-page="index"]) h1 {
     }
   }
 }
+/* A viewer without either scroll mechanism needs a readable bar at every position. */
+@supports not (animation-timeline: scroll()) {
+  body[data-page="index"] header:not(.ready) {
+    --reverse-logo: 0;
+    background-color: var(--paper);
+    color: var(--ink);
+    box-shadow: 0 1px 0 #0002;
+  }
+  header:not(.ready) .cta {
+    background: var(--red);
+    color: white;
+  }
+}
 /* File previews with scripting disabled can still switch at the original threshold. */
 @supports (animation-timeline: scroll()) {
   body[data-page="index"] header:not(.ready) {
@@ -2495,6 +2516,7 @@ body:not([data-page="index"]) h1 {
   }
   @keyframes pin {
     to {
+      --reverse-logo: 0;
       background-color: var(--paper);
       color: var(--ink);
       box-shadow: 0 1px 0 #0002;
@@ -2509,16 +2531,6 @@ body:not([data-page="index"]) h1 {
     to {
       background: var(--red);
       color: white;
-    }
-  }
-  body[data-page="index"] header:not(.ready) .logo img {
-    animation: pinlogo auto steps(1, end) both !important;
-    animation-timeline: scroll() !important;
-    animation-range: 0px 49px !important;
-  }
-  @keyframes pinlogo {
-    to {
-      filter: url(#ink);
     }
   }
 }
