@@ -4,14 +4,22 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
     <meta name="robots" content="noindex,nofollow,noarchive" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="form-action 'none'; object-src 'none'; base-uri 'none'"
+    />
     <meta name="referrer" content="no-referrer" />
     <meta name="theme-color" content="#191b1d" />
-    <title>Norcol Custom Exteriors | Wasaga Beach, Ontario · Design preview</title>
+    <title>Home exteriors in Wasaga Beach | Norcol Custom Exteriors</title>
+    <meta
+      name="description"
+      content="Explore windows, doors, siding and more. Plan your exterior renovation with Norcol in Wasaga Beach."
+    />
     <link rel="icon" href="assets/images/norcol.webp" />
     <link rel="stylesheet" href="styles.css" />
     <script defer src="home.js"></script>
   </head>
-  <body id="top">
+  <body id="top" data-page="index">
     <svg width="0" height="0" style="position: absolute">
       <defs>
         <filter id="ink" color-interpolation-filters="sRGB">
@@ -43,20 +51,38 @@
     <div class="masthead">
       <header>
         <div class="wrap bar">
-          <a class="logo" href="#top" aria-label="Norcol Custom Exteriors home"
+          <a class="logo" href="index.html" aria-label="Norcol Custom Exteriors home"
             ><img src="assets/images/norcol.webp" alt=""
           /></a>
           <nav aria-label="Main" id="navigation">
-            <a href="#products"
-              >Products <svg aria-hidden="true" class="icon down"><use href="#icon-down" /></svg
-            ></a>
-            <a href="#design">Design centre</a>
-            <a href="#story">About us</a>
-            <a href="#contact">Contact</a>
-            <a class="mobile-only" href="#planner">Project planner</a>
-            <a class="mobile-only" href="tel:+17054292376"
-              ><svg aria-hidden="true" class="icon"><use href="#icon-phone" /></svg> 705-429-2376</a
-            >
+            <div class="browse">
+              <div class="browse-label">
+                <a href="products.html">Products</a
+                ><button
+                  class="show-products"
+                  aria-label="Product menu"
+                  aria-controls="flyout"
+                  aria-expanded="false"
+                >
+                  <svg aria-hidden="true" class="icon down"><use href="#icon-down" /></svg>
+                </button>
+              </div>
+              <div id="flyout" hidden>
+                <a class="line" href="siding-wall-applications.html">Siding &amp; wall applications</a
+                ><a class="line" href="windows.html">Windows</a><a class="line" href="doors.html">Doors</a
+                ><a class="line" href="soffit-fascia.html">Soffit &amp; fascia</a
+                ><a class="line" href="eavestrough.html">Eavestrough</a
+                ><a class="line" href="railings.html">Railings</a
+                ><a class="line" href="custom-fabricating-1.html">Custom aluminum work</a
+                ><a class="line" href="awnings.html">Awnings</a
+                ><a class="line" href="enclosures-1.html">Porch enclosures</a
+                ><a class="line" href="copy-of-products.html">Tools &amp; supplies</a>
+              </div>
+            </div>
+            <a href="design-your-home.html">Design centre</a><a href="brochures.html">Brochures</a
+            ><a href="about.html">About us</a><a href="contact.html">Contact</a>
+            <a class="mobile-only" href="index.html#planner">Project planner</a
+            ><a class="mobile-only" href="tel:+17054292376">705-429-2376</a>
           </nav>
           <a class="phone" href="tel:+17054292376"
             ><svg aria-hidden="true" class="icon"><use href="#icon-phone" /></svg> 705-429-2376</a
@@ -71,7 +97,7 @@
         </div>
       </header>
     </div>
-    <main id="main">
+    <main tabindex="-1" id="main">
       <section class="hero" aria-label="Featured products" aria-roledescription="carousel">
         <div class="slides" aria-hidden="true">
           <img
@@ -97,7 +123,7 @@
             <a class="cta" href="#products"
               >Explore products
               <svg aria-hidden="true" class="icon arrow"><use href="#icon-arrow" /></svg></a
-            ><a class="location" href="#contact"
+            ><a class="location" href="contact.html"
               ><svg aria-hidden="true" class="icon pin"><use href="#icon-pin" /></svg> Visit our showroom</a
             >
           </div>
@@ -222,6 +248,9 @@
               >
             </button>
           </div>
+          <div class="all-products">
+            <a class="line" href="products.html">Explore the full catalogue</a>
+          </div>
           <div class="project-line">
             <div role="status" class="selections"></div>
             <button class="quote">Start a free quote</button>
@@ -231,32 +260,15 @@
       <section id="design" aria-labelledby="finishes-title">
         <div class="wrap finishes">
           <div class="resources">
-            <h2 id="finishes-title">Design centre</h2>
+            <h2 id="finishes-title">Try a new finish</h2>
             <p>
-              See how a different siding colour or a new front door looks on your home. Choose a
-              manufacturer to open its design tool in a new tab.
+              See siding and front door colours together on the cottage. Save the combination you like and
+              bring it to our showroom to compare with real samples.
             </p>
-            <h3>Try siding colours</h3>
-            <div class="makers">
-              <a href="https://kaycan.renoworks.com/" rel="noopener" target="_blank">Kaycan</a
-              ><a href="https://kwp.renoworks.com/#" rel="noopener" target="_blank">KWP</a
-              ><a href="https://gentekcanada.renoworks.com/" rel="noopener" target="_blank">Gentek</a
-              ><a href="https://homeplay.renoworks.com/" rel="noopener" target="_blank">Royal</a
-              ><a href="https://mitten.renoworks.com/" rel="noopener" target="_blank">Mitten</a>
+            <div class="actions">
+              <a class="cta" href="design-your-home.html">Try colours</a
+              ><a class="line" href="brochures.html">Browse brochures</a>
             </div>
-            <h3>Design a steel door</h3>
-            <div class="makers">
-              <a href="https://design.novatechgroup.com/index.aspx?langue=en" rel="noopener" target="_blank"
-                >Novatech doors</a
-              >
-            </div>
-            <a
-              class="brochures"
-              href="https://www.norcol.ca/copy-of-design-your-home"
-              target="_blank"
-              rel="noopener"
-              >Browse product brochures</a
-            >
           </div>
           <div class="samples">
             <img
@@ -283,6 +295,7 @@
             Today, you can bring a sketch, measurements or even a piece of your old siding to our showroom
             on Beachwood Road. We’ll help you match a finish, order materials or arrange installation.
           </p>
+          <a class="line" href="about.html">Meet Norcol</a>
         </article>
         <figure class="archive">
           <img
@@ -300,18 +313,13 @@
         </figure>
       </section>
     </main>
-    <footer class="dark" id="contact">
+    <footer class="dark" id="showroom">
       <div class="wrap">
         <div class="visit">
           <div>
             <h2>Visit our showroom</h2>
             <address>8951 Beachwood Rd.<br />Wasaga Beach, ON L9Z 2Y1</address>
-            <a
-              href="https://www.google.com/maps/dir/?api=1&amp;destination=8951+Beachwood+Rd+Wasaga+Beach+Ontario"
-              target="_blank"
-              rel="noopener"
-              >Get directions</a
-            >
+            <a class="line" href="contact.html">Contact the showroom</a>
           </div>
           <div class="reach">
             <a href="tel:+17054292376">705-429-2376</a><a href="mailto:info@norcol.ca">info@norcol.ca</a
@@ -319,8 +327,15 @@
           </div>
           <button class="cta quote">Get a free quote</button>
         </div>
+        <div class="sitemap">
+          <a class="line" href="products.html">All products</a
+          ><a class="line" href="design-your-home.html">Design centre</a
+          ><a class="line" href="brochures.html">Brochures</a
+          ><a class="line" href="about.html">Our family</a
+          ><a class="line" href="contact.html">Contact &amp; reviews</a>
+        </div>
         <div class="end">
-          <a class="logo" href="#top" aria-label="Norcol Custom Exteriors home"
+          <a class="logo" href="index.html" aria-label="Norcol Custom Exteriors home"
             ><img src="assets/images/norcol.webp" alt=""
           /></a>
           <span>Design preview by Boomer Automation</span>
@@ -328,6 +343,11 @@
         </div>
       </div>
     </footer>
+    <dialog id="lightbox" aria-label="Product photograph">
+      <button class="close round" aria-label="Close photograph">
+        <svg aria-hidden="true" class="icon"><use href="#icon-close" /></svg></button
+      ><img alt="" />
+    </dialog>
     <dialog id="detail" aria-labelledby="product-title">
       <button class="close round" aria-label="Close product details">
         <svg aria-hidden="true" class="icon"><use href="#icon-close" /></svg>
@@ -336,6 +356,7 @@
       <div class="inner">
         <h2 id="product-title"></h2>
         <p></p>
+        <a class="line full-product" href="products.html">View full product details</a>
         <div class="actions">
           <button class="cta add">Add to project</button
           ><button class="quote text-link">Review project</button>
@@ -348,18 +369,55 @@
       </button>
       <div class="inner">
         <h2 id="quote-title">Your project</h2>
-        <p class="notice">This demo stays on your device. Nothing is sent to Norcol.</p>
+        <div class="finish-note" hidden>
+          <span></span><button class="clear-colours line">Remove colours</button>
+        </div>
+        <p class="notice">Preview only. Use sample details. Nothing is sent to Norcol.</p>
         <form>
           <fieldset>
             <legend>What are you planning?</legend>
             <div class="choices">
-              <button type="button" data-pick="siding" aria-pressed="false">Siding</button>
-              <button type="button" data-pick="windows" aria-pressed="false">Windows</button>
-              <button type="button" data-pick="entrance" aria-pressed="false">Doors</button>
-              <button type="button" data-pick="railing" aria-pressed="false">Railings</button>
-              <button type="button" data-pick="fascia" aria-pressed="false">Soffit &amp; fascia</button>
-              <button type="button" data-pick="eaves" aria-pressed="false">Eavestrough</button>
-              <button type="button" data-pick="profile" aria-pressed="false">Custom fabrication</button>
+              <button
+                type="button"
+                data-pick="siding"
+                data-url="siding-wall-applications.html"
+                aria-pressed="false"
+              >
+                Siding &amp; wall applications</button
+              ><button type="button" data-pick="windows" data-url="windows.html" aria-pressed="false">
+                Windows</button
+              ><button type="button" data-pick="entrance" data-url="doors.html" aria-pressed="false">
+                Doors</button
+              ><button type="button" data-pick="fascia" data-url="soffit-fascia.html" aria-pressed="false">
+                Soffit &amp; fascia</button
+              ><button type="button" data-pick="eaves" data-url="eavestrough.html" aria-pressed="false">
+                Eavestrough</button
+              ><button type="button" data-pick="railing" data-url="railings.html" aria-pressed="false">
+                Railings</button
+              ><button
+                type="button"
+                data-pick="profile"
+                data-url="custom-fabricating-1.html"
+                aria-pressed="false"
+              >
+                Custom aluminum work</button
+              ><button type="button" data-pick="awnings" data-url="awnings.html" aria-pressed="false">
+                Awnings</button
+              ><button
+                type="button"
+                data-pick="enclosures"
+                data-url="enclosures-1.html"
+                aria-pressed="false"
+              >
+                Porch enclosures</button
+              ><button
+                type="button"
+                data-pick="supplies"
+                data-url="copy-of-products.html"
+                aria-pressed="false"
+              >
+                Tools &amp; supplies
+              </button>
             </div>
             <p class="error" role="alert" hidden>Choose at least one product to continue.</p>
           </fieldset>
@@ -379,9 +437,11 @@
             rows="3"
             placeholder="Tell us about your plans, location or timing."
           ></textarea>
-          <button class="cta">Preview request</button>
+          <button class="cta">Review my request</button>
         </form>
         <div class="summary" hidden>
+          <h2>Your request</h2>
+          <img class="result-house" alt="Cottage with your chosen colours" hidden />
           <h3>Selected products</h3>
           <p></p>
           <h3>Service</h3>
@@ -389,10 +449,12 @@
           <h3>Project notes</h3>
           <p></p>
           <div class="actions">
-            <button class="cta done">
+            <button class="cta print">Print or save PDF</button
+            ><button class="done text-link">
               Done <svg aria-hidden="true" class="icon check"><use href="#icon-check" /></svg></button
             ><button class="edit text-link">Edit project</button>
           </div>
+          <small>Showroom preview only. Nothing has been sent.</small>
         </div>
       </div>
     </dialog>
