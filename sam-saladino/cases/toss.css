@@ -1,7 +1,7 @@
 @import url(../styles.css);
-@font-face{font-family:"Abril Fatface";src:url(../assets/fonts/abril.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Rozha One";src:url(../assets/fonts/rozha.woff2) format("woff2");font-display:swap}
 .toss{--navy:#1d2a3a;--sage:#8bae97;background:var(--navy);color:#fff}
-.toss h1,.toss h2{font-family:"Abril Fatface","Bodoni 72","Didot",serif;font-weight:400;letter-spacing:-.01em;text-wrap:balance}
+.toss h1,.toss h2{font-family:"Rozha One","Bodoni 72","Didot",serif;font-weight:400;letter-spacing:-.01em;text-wrap:balance}
 .toss p{font-size:clamp(17px,1.5vw,22px);line-height:1.5}
 
 /* The T fills the screen, then pulls back to the whole mark */
@@ -27,6 +27,9 @@
 .repeat{background:#fff url(../assets/img/toss-pattern.svg) 50% 50%/clamp(96px,11.5vw,176px) auto;padding:clamp(90px,13vw,220px) var(--pad)}
 .repeat img{margin:auto;width:min(671px,76vw);height:auto;aspect-ratio:671/381;box-shadow:0 2px 4px #1d2a3a55,0 26px 60px #1d2a3a4d}
 
+/* The swing tag */
+.tag img{width:100%;height:auto}
+
 /* The poster's own navy runs on into the page, so she stands free of the sheet */
 .launch{background:var(--navy);display:flex;align-items:flex-end;padding-top:clamp(50px,7vw,120px);overflow:hidden}
 .launch-face{width:56%;flex:none}
@@ -37,10 +40,6 @@
 .flat img{width:min(44vw,760px);margin:auto;border:clamp(6px,.8vw,12px) solid #fff;box-shadow:0 2px 4px #1d2a3a55,0 26px 60px #1d2a3a66}
 
 .street img{width:100%;height:auto}
-.onward{background:var(--navy);color:#fff}
-.onward a{display:block;padding:clamp(46px,7vw,110px) var(--pad);font:400 clamp(40px,7.4vw,130px)/1 "Abril Fatface","Bodoni 72",serif;text-decoration:none}
-.onward a:hover{text-decoration:underline;text-decoration-thickness:4px;text-underline-offset:.12em}
-
 @media(max-width:740px){
  .pull-art{left:-52vw;top:-14vw;width:204vw}
  .pull-copy{max-width:none;right:var(--pad);bottom:0;left:0;right:0;padding:22px var(--pad) 26px;background:var(--navy)}
@@ -55,4 +54,6 @@
  .launch-copy{padding:0 var(--pad) 10px}
  .launch-face{width:100%}
  .flat img{width:100%}
+ .tag{height:92vw;overflow:hidden}
+ .tag img{width:auto;max-width:none;height:100%;margin-left:-98vw}
 }

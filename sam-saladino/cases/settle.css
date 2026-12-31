@@ -1,0 +1,12 @@
+/* The flat artwork and the picture it settles into. Without the script only the finished picture shows. */
+.settle{position:relative}
+.settle-scene img{width:100%}
+.settle-art{display:none}
+.settle.live{height:300vh}
+.live .settle-stage{position:sticky;top:0;height:100vh;height:100lvh;overflow:hidden}
+.live .settle-scene{position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;will-change:transform,opacity}
+.live .settle-scene img{max-width:none}
+.live .settle-art{display:block;position:absolute;left:0;top:0;width:92vw;transform-origin:0 0;will-change:transform,opacity}
+.settle-art img{width:100%}
+.settle-cover{display:none}
+.live .settle-cover{display:block;position:absolute;inset:0}

@@ -1,30 +1,14 @@
-# Sam Saladino · Portfolio
+# Sam Saladino portfolio
 
-Portfolio for graphic designer Sam Saladino. Static HTML, CSS, JavaScript and local assets. No build process or external requests.
+Static HTML, CSS and JavaScript. No build step, no outside requests. Open `index.html`.
+Every page carries `noindex`.
 
-## Review the project
+- `index.html` opening (poster to bus shelter), wall of work, the four brands, the collections
+- `cases/` Casa Italia, Toss, Idol Eyes'n'Feet and Saladino, each in its own colours and type
+- `work/` packaging, logos, print, large format and catalogues
+- `about.html`
+- `stage.js` the opening. `cases/settle.js` flat artwork settling onto the real thing. `work/hang.js` tilted prints and the box that turns
+- Reduced motion, short windows and no JavaScript all get a still layout
 
-Serve the repository root locally and visit [the homepage](http://127.0.0.1:8080/sam-saladino/).
-
-```sh
-python3 -m http.server 8080 --bind 127.0.0.1
-```
-
-1. Scroll the homepage slowly. The Toss poster leaves the pile, stands up flat, then settles into the bus shelter.
-2. Choose "See the project" to open the Toss case study. Its mark pulls back from close up to the whole lockup.
-3. Turn on Reduce Motion and reload. Both pages show the same pictures in order, without the scroll movement.
-
-## Page map
-
-| File | Page |
-| --- | --- |
-| index.html | Opening and selected work |
-| cases/toss.html | Toss Fashion Trends |
-
-## Implementation
-
-- All work shown is Sam's. The Toss and Saladino marks and repeats are taken from his own vector files. The flat poster is straightened from his bus shelter picture, and `shelter-empty` is that picture with a blank panel, used only while the poster is on its way.
-- `stage.js` moves the poster's four corners between three poses. If the shelter picture changes, update `PANEL` with the new corner positions in source pixels.
-- Images are web size. Originals stay outside this repository.
-- Both pages carry a noindex tag and nothing links to them.
-- Anybody, Abril Fatface and Instrument Sans are self-hosted under the SIL Open Font License.
+Fonts are self hosted: Anybody, Instrument Sans, Rozha One, Bebas Neue and Goudy Bookletter 1911 (SIL Open Font License).
+All work shown is by Sam Saladino and belongs to its owners.

@@ -1,0 +1,51 @@
+@import url(../styles.css);
+@import url(settle.css);
+@font-face{font-family:"Bebas Neue";src:url(../assets/fonts/bebas.woff2) format("woff2");font-display:swap}
+.idol{--lime:#c1d32f;--coal:#231f20;background:#000;color:#fff}
+.idol h1,.idol h2{font-family:"Bebas Neue","Oswald","Arial Narrow",sans-serif;font-weight:400;text-wrap:balance}
+
+/* Through the ring */
+.lens-stage{position:relative;height:100vh;height:100svh;min-height:560px;overflow:hidden;background:var(--lime);color:#000}
+.lens-stage>*{position:absolute}
+#ring,#disc{display:none}
+#specs{inset:0;display:grid;place-items:center;padding-bottom:15vw}
+#specs img{width:min(94vw,120vh);max-width:none}
+#title b{font-weight:400}
+#title{left:var(--pad);bottom:.02em;font-size:15.4vw;line-height:.86;white-space:nowrap;letter-spacing:-.012em}
+.live.lens{height:290vh}
+.live .lens-stage{position:sticky;top:0;height:100lvh;min-height:0;background:#000}
+.live #ring,.live #disc{display:block;--d:min(74vw,70vh);width:var(--d);height:var(--d);left:calc(50% - var(--d)/2);top:calc(50% - var(--d)/2);will-change:transform}
+.live #disc{border-radius:50%;background:var(--lime);transform:scale(.98)}
+.live #ring{z-index:2}
+.live #specs{opacity:0;will-change:transform,opacity}
+.live #title{opacity:0}
+
+.lines{background:var(--lime);color:#000;padding:clamp(40px,6vw,100px) var(--pad) clamp(60px,8vw,130px)}
+.lines h2{font-size:clamp(64px,13.4vw,260px);line-height:.84;max-width:7.4em}
+
+/* What you leave the shop with */
+.carry{background:#fff;color:#000;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:end;overflow:hidden;padding-top:clamp(70px,9vw,150px)}
+.carry img{width:100%}
+.c-bag{grid-column:1/8}
+.c-case{grid-column:9/12;align-self:center}
+.carry-2{padding-top:0;align-items:center}
+.c-wear{grid-column:4/13;padding:clamp(60px,8vw,130px) 0}
+.dots{height:clamp(260px,34vw,560px);background:#000 url(../assets/img/idol-pattern.svg) 50% 50%/clamp(92px,11.2vw,180px)}
+.idol .settle-stage{background:var(--lime)}
+.idol .settle{background:var(--lime)}
+.front{background:#000}
+.front img{width:100%}
+.side{background:var(--lime);padding:clamp(56px,8vw,140px) 0}
+.side img{width:min(72vw,1000px);margin-left:auto}
+
+@media(max-width:740px){
+ #specs{padding-bottom:40vw}
+ #specs img{width:150vw}
+ #title{font-size:21.4vw}
+ #title b{display:block;font-size:2.35em;line-height:.8}
+ .c-bag{grid-column:1/12}
+ .c-case{grid-column:4/12;grid-row:2;padding:60px 0}
+ .c-wear{grid-column:1/13}
+ .front img{height:112vw;object-fit:cover}
+ .side img{width:94vw}
+}
