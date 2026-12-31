@@ -81,6 +81,7 @@
   measure(); paint();
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', () => { if (innerWidth !== wide || matchMedia('(hover:hover)').matches) { wide = innerWidth; measure(); } queue(); });
+  addEventListener('load', () => { measure(); queue(); });
   addEventListener('pageshow', () => { all.forEach(k => { k.last = -1; }); queue(); });
   still.addEventListener('change', () => { measure(); queue(); });
 })();

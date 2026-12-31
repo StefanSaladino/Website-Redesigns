@@ -1,5 +1,3 @@
-@import url(../styles.css);
-@import url(settle.css);
 @font-face{font-family:"Bebas Neue";src:url(../assets/fonts/bebas.woff2) format("woff2");font-display:swap}
 .idol{--lime:#c1d32f;--coal:#231f20;background:#000;color:#fff}
 .idol h1,.idol h2{font-family:"Bebas Neue","Oswald","Arial Narrow",sans-serif;font-weight:400;text-wrap:balance}

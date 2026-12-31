@@ -16,6 +16,12 @@
   addEventListener('resize', queue);
   addEventListener('pageshow', queue);
 
+  /* Ask for each picture a couple of screens early, so no frame arrives empty */
+  if ('IntersectionObserver' in window) {
+    const soon = new IntersectionObserver(all => { for (const e of all) if (e.isIntersecting) { e.target.loading = 'eager'; soon.unobserve(e.target); } }, { rootMargin: '250% 0px' });
+    document.querySelectorAll('img[loading=lazy]').forEach(i => soon.observe(i));
+  }
+
   const box = document.getElementById('box'), dial = document.getElementById('dial');
   if (!box) return;
   const turn = () => box.style.setProperty('--y', dial.value + 'deg');

@@ -1,5 +1,3 @@
-@import url(../styles.css);
-@import url(settle.css);
 .own{background:var(--steel)}
 .own h1,.own h2{font-family:"Anybody Wide","Arial Black",sans-serif;font-weight:400;letter-spacing:-.04em}
 .own .settle-stage{position:relative;background:var(--steel)}

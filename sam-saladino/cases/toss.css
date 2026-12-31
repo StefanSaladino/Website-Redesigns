@@ -1,4 +1,3 @@
-@import url(../styles.css);
 @font-face{font-family:"Rozha One";src:url(../assets/fonts/rozha.woff2) format("woff2");font-display:swap}
 .toss{--navy:#1d2a3a;--sage:#8bae97;background:var(--navy);color:#fff}
 .toss h1,.toss h2{font-family:"Rozha One","Bodoni 72","Didot",serif;font-weight:400;letter-spacing:-.01em;text-wrap:balance}

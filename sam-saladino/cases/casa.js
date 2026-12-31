@@ -31,6 +31,7 @@
   go(); if (!logo.complete) logo.addEventListener('load', go);
   addEventListener('scroll', queue, { passive: true });
   addEventListener('resize', () => { if (innerWidth !== wide || matchMedia('(hover:hover)').matches) { wide = innerWidth; measure(); } queue(); });
+  addEventListener('load', go);
   addEventListener('pageshow', queue);
   still.addEventListener('change', go);
 })();
