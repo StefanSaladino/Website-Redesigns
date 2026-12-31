@@ -1,0 +1,86 @@
+@font-face{font-family:"Anybody Wide";src:url(assets/fonts/anybody-wide.woff2) format("woff2");font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(assets/fonts/instrument.woff2) format("woff2");font-weight:400 700;font-display:swap}
+:root{--steel:#a8b7bf;--ink:#12181d;--paper:#fff;--pad:clamp(16px,3.4vw,56px)}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--steel);-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--steel);color:var(--ink);font:16px/1.5 "Instrument Sans","Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+a{color:inherit}
+h1,h2,figure,p{margin:0}
+a:focus-visible{outline:3px solid var(--ink);outline-offset:4px;box-shadow:0 0 0 4px #fff}
+.skip{position:absolute;left:12px;top:-90px;z-index:60;background:#fff;padding:12px 16px}
+.skip:focus{top:12px}
+
+/* Header: Sam's mark on a white tile, links on an ink tag, so both read over any picture. */
+.mast{position:fixed;inset:0 0 auto;z-index:50;display:flex;justify-content:space-between;align-items:flex-start;padding:14px var(--pad);pointer-events:none}
+.mast a{pointer-events:auto}
+.tile{display:block;width:52px;height:52px;padding:4px;background:#fff;border-radius:15px}
+.tile img{width:44px;height:44px}
+.mast nav{display:flex;background:var(--ink);color:#fff}
+.mast nav a{display:flex;align-items:center;height:44px;padding:0 16px;text-decoration:none;font-weight:600;font-size:15px}
+.mast nav a:hover,.mast nav a[aria-current]{background:#fff;color:var(--ink)}
+
+/* Opening */
+.opening{position:relative;--sh:100vh;--sh:100svh}
+.stage{position:relative;height:var(--sh);min-height:560px;overflow:hidden;background:var(--steel)}
+.table{position:absolute;inset:0;--u:min(100vw,160vh);--u:min(100vw,160svh)}
+.print,.poster{position:absolute;left:calc(var(--x)*1%);top:calc(var(--y)*1%);width:calc(var(--w)*var(--u)/100);transform:translate(-50%,-50%) rotate(calc(var(--r)*1deg));z-index:var(--z)}
+.print{border:clamp(5px,.75vw,11px) solid #fff;background:#fff;box-shadow:0 1px 2px #12181d55,0 12px 26px #12181d3d}
+.poster{--u:min(100vw,160vh);--u:min(100vw,160svh);z-index:20}
+.poster img{position:relative;width:100%}
+.edge{position:absolute;inset:-3.4%;inset:calc(var(--w)*var(--u)/-3000);background:#fff;box-shadow:0 1px 2px #12181d66,0 18px 40px #12181d59}
+.scene{display:none}
+.stage>.arrive{display:none}
+.name{position:absolute;z-index:30;left:var(--pad);right:var(--pad);bottom:max(1.6vh,12px);font:400 8.5vw/.78 "Anybody Wide","Arial Black",sans-serif;letter-spacing:-.035em;white-space:nowrap}
+.still{position:relative}
+.still img{width:100%;height:100svh;object-fit:cover;object-position:28% 50%}
+.arrive{position:absolute;white-space:nowrap;z-index:40;left:var(--pad);bottom:var(--pad);display:flex;align-items:center;gap:16px;min-height:52px;padding:0 20px;background:#fff;color:var(--ink);text-decoration:none}
+.arrive b{font-weight:700}
+.arrive span{text-decoration:underline;text-underline-offset:4px;text-decoration-thickness:1px}
+.arrive:hover span{text-decoration-thickness:2px}
+
+/* The same opening once the script is running */
+.live .still{display:none}
+.live{height:430vh}
+.live .stage{position:sticky;top:0;height:100vh;height:100lvh;min-height:0}
+.live .table{height:var(--sh)}
+.live .scene{display:block;position:absolute;left:0;top:0;transform-origin:0 0;opacity:0;will-change:transform,opacity;z-index:10}
+.live .scene img{width:100%;height:100%;max-width:none}
+.live .print{will-change:transform}
+.live .poster{left:0;top:0;transform-origin:0 0;will-change:transform}
+.live .name{bottom:auto;top:calc(var(--sh) - max(1.6vh,12px));transform:translateY(-100%)}
+.live .stage>.arrive{display:flex;bottom:auto;top:calc(var(--sh) - var(--gap,40px) - 52px);opacity:0;visibility:hidden;transition:opacity .35s,visibility .35s}
+.live .stage>.arrive.on{opacity:1;visibility:visible}
+
+/* The wall */
+.work{padding:clamp(90px,13vw,200px) var(--pad) clamp(80px,11vw,170px);background:var(--steel);position:relative}
+.work h2{font:400 clamp(34px,6.1vw,104px)/.98 "Anybody Wide","Arial Black",sans-serif;letter-spacing:-.035em;max-width:13.5em;text-wrap:balance;margin-bottom:clamp(44px,7vw,110px)}
+.wall{display:grid;gap:clamp(54px,7vw,116px)}
+.row{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-start}
+.piece{width:var(--w);padding-top:var(--d)}
+.hung{border:clamp(6px,.8vw,12px) solid #fff;background:#fff;box-shadow:0 1px 2px #12181d44,0 14px 30px #12181d33;transform:rotate(calc(var(--t)*var(--k,0)*1deg))}
+.hung img{width:100%}
+figcaption{margin-top:16px;font-size:15px;line-height:1.4}
+figcaption b{display:block;font-size:17px;font-weight:700}
+/* Footer: Sam's own repeat, then his mark */
+.foot{background:var(--steel);overflow:hidden}
+.foot-band{height:252px;background:url(assets/img/saladino-pattern.svg) 50% 22px/115px auto}
+.foot-lockup{padding:clamp(20px,4vw,60px) var(--pad) clamp(50px,7vw,110px);display:flex;align-items:flex-end;gap:clamp(16px,2.2vw,34px)}
+.foot-s{width:clamp(86px,15vw,230px)}
+.foot-word{width:clamp(190px,44vw,640px)}
+
+@media(max-width:740px){
+ .print{left:calc(var(--mx)*1%);top:calc(var(--my)*1%);width:calc(var(--mw)*1vw);transform:translate(-50%,-50%) rotate(calc(var(--mr)*1deg));z-index:var(--mz)}
+ .poster{left:calc(var(--mx)*1%);top:calc(var(--my)*1%);width:min(calc(var(--mw)*1vw),36svh);transform:translate(-50%,-50%) rotate(calc(var(--mr)*1deg))}
+ .edge{inset:-2vw}
+ .wide-only{display:none}
+ .name{font-size:12.9vw;line-height:.82}
+ .name span{display:block}
+ .mast{padding-top:10px}
+ .arrive{gap:12px;padding:0 16px;font-size:15px;left:16px;right:16px;justify-content:space-between}
+ .wall{gap:50px}
+ .row{row-gap:50px}
+ .piece{width:var(--mw);padding-top:0}
+ .row .piece:last-child:nth-child(2){margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){.hung{transform:none}.arrive{transition:none}}
