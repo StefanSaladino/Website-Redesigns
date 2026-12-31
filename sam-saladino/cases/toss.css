@@ -15,6 +15,15 @@
 .live .pull-stage{position:sticky;top:0;height:100lvh;min-height:0}
 .live .pull-art{left:0;top:0;transform-origin:0 0;will-change:transform}
 
+.about-toss{background:var(--navy);padding:clamp(60px,8vw,140px) var(--pad) clamp(80px,10vw,170px)}
+.toss .kit{color:var(--navy)}
+.toss .kit h2{font-size:clamp(40px,7vw,120px);line-height:1}
+.toss figcaption{font-size:17px}
+.g-bag figcaption{padding:0 var(--pad)}
+.tag{background:#fff;color:var(--navy)}
+.tag figcaption,.street figcaption{margin:0;padding:16px var(--pad) 28px}
+.flat figcaption{width:min(44vw,760px);margin:16px auto 0;color:var(--navy)}
+
 /* Things that carry it, on their own white */
 .goods{position:relative;background:#fff;color:var(--navy);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));padding:clamp(90px,12vw,190px) 0 0}
 .goods h2{grid-column:1/13;padding:0 var(--pad);font-size:clamp(44px,8.2vw,140px);line-height:.96;max-width:11em}
@@ -53,6 +62,7 @@
  .launch-copy{padding:0 var(--pad) 10px}
  .launch-face{width:100%}
  .flat img{width:100%}
- .tag{height:92vw;overflow:hidden}
- .tag img{width:auto;max-width:none;height:100%;margin-left:-98vw}
+ .tag{overflow:hidden}
+ .tag img{width:auto;max-width:none;height:92vw;margin-left:-98vw}
+ .flat figcaption{width:100%}
 }

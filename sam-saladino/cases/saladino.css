@@ -3,8 +3,12 @@
 .own .settle-stage{position:relative;background:var(--steel)}
 .own .live .settle-stage{position:sticky}
 .settle-copy{position:absolute;z-index:3;left:var(--pad);right:var(--pad);bottom:max(2vh,16px)}
+.settle-copy .kick{margin-bottom:calc(14px + 1vw)}
 .settle-copy h1{font-size:11.7vw;line-height:.8}
 .settle:not(.live) .settle-copy{position:static;padding:150px var(--pad) 40px}
+.mine{padding:clamp(80px,10vw,170px) var(--pad)}
+.own .kit h2{font-size:clamp(36px,6.1vw,104px);line-height:.98}
+.bare figcaption{padding:0 var(--pad) 26px}
 .bare img{width:100%}
 .hoods img{height:auto}
 .things{background:#fff;display:grid;grid-template-columns:repeat(12,minmax(0,1fr));align-items:center;padding:clamp(60px,8vw,140px) 0}

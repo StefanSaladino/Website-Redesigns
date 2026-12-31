@@ -4,11 +4,11 @@
   const span = (p, a, b) => clamp((p - a) / (b - a));
   const still = matchMedia('(prefers-reduced-motion: reduce)');
   const root = document.getElementById('lens'), stage = root.querySelector('.lens-stage');
-  const [ring, disc, specs, title] = ['ring', 'disc', 'specs', 'title'].map(n => document.getElementById(n));
+  const [ring, disc, specs, title, intro] = ['ring', 'disc', 'specs', 'title', 'intro'].map(n => document.getElementById(n));
   let v = null, queued = false, wide = innerWidth;
   function measure() {
     root.classList.toggle('live', !still.matches && innerHeight >= 480);
-    if (!root.classList.contains('live')) { v = null; for (const e of [ring, disc, specs, title]) e.removeAttribute('style'); return; }
+    if (!root.classList.contains('live')) { v = null; for (const e of [ring, disc, specs, title, intro]) e.removeAttribute('style'); return; }
     v = { h: stage.offsetHeight, full: Math.hypot(stage.clientWidth, stage.offsetHeight) / disc.offsetWidth * 1.04 };
   }
   function paint() {
@@ -18,6 +18,7 @@
     ring.style.transform = `scale(${s})`; ring.style.opacity = 1 - span(p, .2, .4);
     disc.style.transform = `scale(${s})`;
     specs.style.opacity = ease(span(p, .34, .56)); specs.style.transform = `scale(${mix(1.25, 1, ease(span(p, .34, .8)))})`;
+    intro.style.opacity = 1 - span(p, .02, .14);
     title.style.opacity = span(p, .6, .74); title.style.transform = `translateY(${mix(40, 0, ease(span(p, .6, .8)))}px)`;
   }
   const queue = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
