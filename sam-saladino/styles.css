@@ -98,8 +98,8 @@ figcaption b{display:block;font-size:17px;font-weight:700}
 .inks li+li{padding-left:16px}
 .inks b{display:block;font-size:18px}
 .faces{display:flex;flex-wrap:wrap;align-items:flex-end;gap:clamp(40px,5vw,80px) 6vw;padding:clamp(44px,6vw,100px) var(--pad) 0}
-.faces figure{width:calc(var(--w)*1%)}
-.faces img{width:100%}
+.faces figure{width:auto}
+.faces img{width:calc(var(--w)*.92vw);max-width:none}
 .faces figcaption{width:max-content;max-width:min(26em,84vw)}
 .cue{font-size:clamp(20px,2vw,30px);font-weight:600}
 .more{display:flex;align-items:center;min-height:44px;width:max-content;font-weight:600;text-underline-offset:4px}
@@ -187,7 +187,7 @@ figcaption b{display:block;font-size:17px;font-weight:700}
  .brief dl>.made{grid-column:1/13}
  .inks li{height:36vw;padding:12px 8px 0 12px;font-size:14px}
  .inks li:first-child{padding-left:var(--pad)}
- .faces figure{width:min(100%,calc(var(--w)*1.32%))}
+ .faces img{width:min(90vw,calc(var(--w)*1.2vw))}
  .brands{grid-template-columns:1fr}
  .brand{height:100vw}
  .brand img{margin-bottom:70px}
